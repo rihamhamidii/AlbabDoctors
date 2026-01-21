@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المشفى - طبيبكم الباب</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="hospital-details.css">    
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- ===== الهيدر ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- الشعار -->
+                <a href="index.html" class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>طبيبكم الباب</span>
+                </a>
+                
+                <!-- زر العودة -->
+                <a href="index.html" class="btn btn-profile">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== صفحة تفاصيل المشفى ===== -->
+    <main class="hospital-details-page">
+        <div class="container">
+            <!-- معلومات المشفى الرئيسية -->
+            <div class="hospital-header">
+                <div class="hospital-type-badge" id="hospitalType">
+                    🏥 مشفى حكومي
+                </div>
+                
+                <h1 class="hospital-name" id="hospitalName">
+                    مشفى الباب
+                </h1>
+                
+                <div class="hospital-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="hospitalLocation">جانب جبل الشيخ عقيل</span>
+                </div>
+                
+                <div class="hospital-phone">
+                    <i class="fas fa-phone"></i>
+                    <span id="hospitalPhone">+963 --- --- ---</span>
+                </div>
+            </div>
+            
+            <!-- المحتوى الرئيسي -->
+            <div class="hospital-content">
+                <!-- القسم الأيسر: معلومات مفصلة -->
+                <div class="hospital-info">
+                    <!-- الخدمات -->
+                    <div class="info-section">
+                        <h2>
+                            <i class="fas fa-stethoscope"></i>
+                            الخدمات الطبية
+                        </h2>
+                        <div class="services-grid" id="servicesList">
+                            <!-- سيتم تعبئتها بالجافاسكريبت -->
+                        </div>
+                    </div>
+                    
+                    <!-- الأقسام -->
+                    <div class="info-section">
+                        <h2>
+                            <i class="fas fa-hospital"></i>
+                            الأقسام الرئيسية
+                        </h2>
+                        <div class="departments-list" id="departmentsList">
+                            <!-- سيتم تعبئتها بالجافاسكريبت -->
+                        </div>
+                    </div>
+                    
+                    <!-- معلومات التواصل -->
+                    <div class="info-section contact-info">
+                        <h2>
+                            <i class="fas fa-address-card"></i>
+                            معلومات التواصل
+                        </h2>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-phone-alt"></i>
+                                <div>
+                                    <h4>رقم الهاتف</h4>
+                                    <p id="contactPhone">+963 --- --- ---</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4>أوقات العمل</h4>
+                                    <p id="workingHours">طوارئ 24/7 - عيادات من 8 صباحاً إلى 4 عصراً</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>العنوان التفصيلي</h4>
+                                    <p id="fullAddress">جانب جبل الشيخ عقيل</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- القسم الأيمن: معلومات إضافية -->
+                <div class="hospital-sidebar">
+                    <!-- خريطة -->
+                    <div class="sidebar-section map-section">
+                        <h3>
+                            <i class="fas fa-map"></i>
+                            الموقع على الخريطة
+                        </h3>
+                        <div class="map-placeholder" id="mapPlaceholder">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <p>خريطة موقع المشفى</p>
+                            <button class="btn btn-map" onclick="openMap()">
+                                <i class="fas fa-external-link-alt"></i>
+                                فتح الخريطة
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- أطباء المشفى -->
+                    <div class="sidebar-section doctors-section">
+                        <h3>
+                            <i class="fas fa-user-md"></i>
+                            أطباء في هذا المشفى
+                        </h3>
+                        <div class="doctors-list" id="hospitalDoctors">
+                            <!-- سيتم تعبئتها بالجافاسكريبت -->
+                        </div>
+                    </div>
+                    
+                    <!-- طوارئ -->
+                    <div class="sidebar-section emergency-section">
+                        <h3>
+                            <i class="fas fa-ambulance"></i>
+                            قسم الطوارئ
+                        </h3>
+                        <div class="emergency-info">
+                            <p><strong>مفتوح 24 ساعة</strong></p>
+                            <p>رقم الطوارئ: <span id="emergencyPhone">021-7654321</span></p>
+                            <p>خدمة الإسعاف متوفرة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الأزرار -->
+            <div class="action-buttons">
+                <button class="btn btn-call" onclick="callHospital()">
+                    <i class="fas fa-phone"></i>
+                    اتصل بالمشفى
+                </button>
+              
+                
+                <a href="index.html" class="btn btn-back">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== الفوتر ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="copyright">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <script>
+        // بيانات المشافي
+        const hospitals = {
+            '1': {
+                id: 1,
+                name: 'مشفى الباب ',
+                type: 'مشفى حكومي',
+                typeIcon: '🏥',
+                location: 'وسط المدينة - مقابل الساحة العامة',
+                phone: '+90 531 947 72 51',
+                emergencyPhone: '+90 531 947 72 51',
+                workingHours: 'طوارئ 24/7 - عيادات من 8 صباحاً إلى 4 عصراً',
+                fullAddress: 'جانب جبل الشيخ عقيل - ',
+                
+                services: [
+                    'طوارئ 24/7',
+                    'عمليات جراحية',
+                    'عناية مركزة',
+                    'أقسام نسائية وتوليد',
+                    'أطفال وحديثي ولادة',
+                    'أمراض باطنية',
+                    'عيادات متخصصة',
+                    'مختبر تحاليل',
+                    'أشعة متطورة',
+                    'رنين مغناطيسي',
+                    'صيدلية',
+                    'إسعاف سريع'
+                ],
+                
+                departments: [
+                    'قسم الطوارئ',
+                    'قسم العمليات',
+                    'العناية المركزة',
+                    'الأطفال',
+                    'النسائية والتوليد',
+                    'الباطنية',
+                    'الجراحة',
+                    'العظام',
+                    'العيون',
+                    'الأذن والأنف والحنجرة',
+                    'الأسنان',
+                    'الجلدية'
+                ],
+                
+                doctors: [
+                    { name: 'د.سعيد اسماعيل', specialty: 'الداخلية القلبية', rating: '4.7' },
+                    { name: 'د.محمد خير', specialty: 'التخدير', rating: '4.9' },
+                    { name: 'د. عبد المعطي', specialty: 'الجراحة العظمية', rating: '4.5' },
+                    { name: 'د.محمد الاحمد', specialty: 'الاطفال', rating: '4.8' }
+                ],
+                
+                description: 'المشفى الرئيسي في مدينة الباب، يقدم خدمات طبية شاملة لجميع التخصصات. تم تجهيزه بأحدث الأجهزة الطبية ويضم كادراً طبياً متخصصاً.'
+            },
+            
+            '2': {
+                id: 2,
+                name: 'مشفى الماجد التخصصي',
+                type: 'مشفى خاص',
+                typeIcon: '🏥',
+                location: 'جنوب الجامع الكبير',
+                phone: '+90 554 198 31 29',
+                emergencyPhone: '+90 554 198 31 29',
+                workingHours: 'طوارئ 24/7 - عيادات من 9 صباحاً إلى 6 مساءً',
+                fullAddress: 'جنوب جامع الكبير ',
+                
+                services: [
+                    'جراحة متخصصة',
+                    'عناية مركزة متقدمة',
+                    'أقسام نسائيةة',
+                    'أطفال',
+                    'طوارئ',
+                    'عمليات تجميل',
+                    'أشعة مقطعية',
+                    'مختبرات حديثة',
+                    'صيدلية',
+                    'إسعاف مجهز'
+                ],
+                
+                departments: [
+                    'الجراحة العامة',
+                    'جراحة العظام',
+                    'جراحة التجميل',
+                    'العناية المركزة',
+                    'النسائية',
+                    'الأطفال',
+                    'الطوارئ',
+                    'التخدير',
+                    'الأشعة',
+                    'المختبر'
+                ],
+                
+                doctors: [
+                    { name: 'د. محمد اسماعيل', specialty: ' داخلية', rating: '4.6' },
+                    { name: 'د.أيمن مقمق', specialty: 'الجراحة العامة', rating: '4.7' },
+                    { name: 'د.موفق هارون', specialty: 'اذنية', rating: '4.8' }
+                ],
+                
+                description: 'مشفى متخصص في الجراحات العامة والمتخصصة، مجهز بأحدث التقنيات الطبية وغرف عمليات متطورة.'
+            },
+            
+            '3': {
+                id: 3,
+                name: 'مشفى الفتح',
+                type: 'مشفى',
+                typeIcon: '🏥',
+                location: 'بالقرب من الجامع الكبير',
+                phone: '+963 --- -- ---',
+                emergencyPhone: '+963 --- --- ---',
+                workingHours: 'من 8 صباحاً إلى 8 مساءً - طوارئ حتى 12 مساءً',
+                fullAddress: 'حي البساتين - شارع المطار - مجمع العيادات الطبية',
+                
+                services: [
+                    'عيادات متخصصة',
+                    'أشعة ورنين مغناطيسي',
+                    'مختبرات متطورة',
+                    'صيدلية',
+                    'طب طوارئ',
+                    'فحوصات شاملة',
+                    'تحاليل مخبرية',
+                    'أشعة سينية',
+                    'موجات فوق صوتية'
+                ],
+                
+                departments: [
+                    'عيادة الأسنان',
+                    'عيادة العيون',
+                    'عيادة الجلدية',
+                    'عيادة الباطنية',
+                    'عيادة الأطفال',
+                    'عيادة النسائية',
+                    'قسم الأشعة',
+                    'المختبر',
+                    'الصيدلية'
+                ],
+                
+                doctors: [
+                    { name: 'د. ---', specialty: 'باطنية', rating: '4.4' },
+                    { name: 'د. ---', specialty: 'أطفال', rating: '4.7' },
+                    { name: 'د. ----', specialty: 'أنف وأذن', rating: '4.5' }
+                ],
+                
+                description: 'مشفى طبي متكامل يضم عيادات متخصصة ومختبرات حديثة وأجهزة أشعة متطورة، يقدم خدمات طبية شاملة.'
+            }
+        };
+
+        // عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // الحصول على معرف المشفى من الرابط
+            const urlParams = new URLSearchParams(window.location.search);
+            const hospitalId = urlParams.get('id') || '1';
+            const hospital = hospitals[hospitalId] || hospitals['1'];
+            
+            // تعبئة البيانات
+            fillHospitalData(hospital);
+        });
+
+        // دالة تعبئة بيانات المشفى
+        function fillHospitalData(hospital) {
+            // المعلومات الأساسية
+            document.getElementById('hospitalName').textContent = hospital.name;
+            document.getElementById('hospitalType').textContent = hospital.typeIcon + ' ' + hospital.type;
+            document.getElementById('hospitalLocation').textContent = hospital.location;
+            document.getElementById('hospitalPhone').textContent = hospital.phone;
+            
+            // معلومات التواصل
+            document.getElementById('contactPhone').textContent = hospital.phone;
+            document.getElementById('workingHours').textContent = hospital.workingHours;
+            document.getElementById('fullAddress').textContent = hospital.fullAddress;
+            document.getElementById('emergencyPhone').textContent = hospital.emergencyPhone;
+            
+            // الخدمات
+            const servicesList = document.getElementById('servicesList');
+            servicesList.innerHTML = '';
+            hospital.services.forEach(service => {
+                const serviceItem = document.createElement('div');
+                serviceItem.className = 'service-item';
+                serviceItem.innerHTML = `<i class="fas fa-check-circle"></i> ${service}`;
+                servicesList.appendChild(serviceItem);
+            });
+            
+            // الأقسام
+            const departmentsList = document.getElementById('departmentsList');
+            departmentsList.innerHTML = '';
+            hospital.departments.forEach(dept => {
+                const deptItem = document.createElement('div');
+                deptItem.className = 'department-item';
+                deptItem.innerHTML = `<span class="dept-name">${dept}</span>`;
+                departmentsList.appendChild(deptItem);
+            });
+            
+            // أطباء المشفى
+            const doctorsList = document.getElementById('hospitalDoctors');
+            doctorsList.innerHTML = '';
+            hospital.doctors.forEach(doctor => {
+                const doctorItem = document.createElement('div');
+                doctorItem.className = 'doctor-item';
+                doctorItem.innerHTML = `
+                    <div class="doctor-avatar-sm">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-info-sm">
+                        <h4>${doctor.name}</h4>
+                        <p>${doctor.specialty}</p>
+                        <div class="rating">
+                            <span class="stars">${'⭐'.repeat(5)}</span>
+                            <span>${doctor.rating}</span>
+                        </div>
+                    </div>
+                `;
+                doctorsList.appendChild(doctorItem);
+            });
+        }
+
+        // دالة الاتصال بالمشفى
+        function callHospital() {
+            const hospitalId = new URLSearchParams(window.location.search).get('id') || '1';
+            const hospital = hospitals[hospitalId];
+            if (hospital && hospital.phone) {
+                window.location.href = `tel:${hospital.phone}`;
+            } else {
+                alert('رقم الهاتف غير متوفر');
+            }
+        }
+        // دالة فتح الخريطة
+        function openMap() {
+            const hospitalId = new URLSearchParams(window.location.search).get('id') || '1';
+            const hospital = hospitals[hospitalId];
+            
+            let mapUrl;
+            switch(hospitalId) {
+                case '1':
+                    mapUrl = 'https://maps.app.goo.gl/62yGcKgQXvcinQXs7/?q=مشفى+الباب+الباب+سوريا';
+                    break;
+                case '2':
+                    mapUrl = 'https://maps.app.goo.gl/fcKYAdSPNsjEwcTP7/?q=مشفى+الماجد التخصصي+الباب+سوريا';
+                    break;
+                case '3':
+                    mapUrl = 'https://maps.app.goo.gl/m2x54ShrjkUEoGUB9/?q=مشفى + الفتح+الباب+سوريا';
+                    break;
+                default:
+                    mapUrl = 'https://maps.google.com/?q=الباب+سوريا';
+            }
+            
+            window.open(mapUrl, '_blank');
+        }
+
+        // دالة الحصول على الاتجاهات
+        function getDirections() {
+            alert('سيتم فتح تطبيق الخرائط لإظهار الاتجاهات');
+            openMap();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الحجز - طبيبكم الباب</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    
+    <style>
+        .confirmation-page {
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .confirmation-container {
+            max-width: 800px;
+            width: 100%;
+            padding: 2rem;
+        }
+        
+        .confirmation-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15);
+            text-align: center;
+            border: 3px solid #0ea5e9;
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .confirmation-title {
+            color: #0ea5e9;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .confirmation-message {
+            color: #64748b;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .booking-details {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: right;
+            border: 2px solid #e0f2fe;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #64748b;
+        }
+        
+        .detail-value {
+            color: #0f172a;
+            font-weight: 600;
+        }
+        
+        .booking-id {
+            background: #0ea5e9;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .important-note {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: right;
+        }
+        
+        .important-note h4 {
+            color: #d97706;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .btn-print {
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-home {
+            background: transparent;
+            color: #0ea5e9;
+            border: 2px solid #0ea5e9;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .confirmation-container {
+                padding: 1rem;
+            }
+            
+            .confirmation-card {
+                padding: 2rem;
+            }
+            
+            .confirmation-title {
+                font-size: 2rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== الهيدر ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- الشعار -->
+                <a href="index.html" class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>طبيبكم الباب</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== صفحة التأكيد ===== -->
+    <main class="confirmation-page">
+        <div class="confirmation-container">
+            <div class="confirmation-card">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                
+                <h1 class="confirmation-title">تم تأكيد حجز الموعد بنجاح! 🎉</h1>
+                
+                <p class="confirmation-message">
+                    شكراً لك على حجز موعدك الطبي. تم تسجيل طلبك وسيتم التواصل معك قريباً لتأكيد الموعد.
+                </p>
+                
+                <div class="booking-id" id="bookingId">تحميل...</div>
+                
+                <div class="booking-details" id="bookingDetails">
+                    <!-- سيتم تعبئة التفاصيل بواسطة JavaScript -->
+                </div>
+                
+                <div class="important-note">
+                    <h4>
+                        <i class="fas fa-info-circle"></i>
+                        ملاحظات هامة
+                    </h4>
+                    <p>• يرجى الحضور قبل الموعد بـ 15 دقيقة</p>
+                    <p>• إحضار بطاقة الهوية الشخصية</p>
+                    <p>• التأكد من إحضار التقارير الطبية السابقة (إن وجدت)</p>
+                </div>
+                
+            
+                    
+                    <a href="index.html" class="btn-home">
+                        <i class="fas fa-home"></i>
+                        العودة للرئيسية
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // جلب بيانات الحجز من localStorage
+            const bookingData = JSON.parse(localStorage.getItem('bookingData'));
+            
+            if (!bookingData) {
+                // إذا لم توجد بيانات، العودة لصفحة الحجز
+                window.location.href = 'booking.html';
+                return;
+            }
+            
+            // تعبئة رقم الحجز
+            document.getElementById('bookingId').textContent = `رقم الحجز: ${bookingData.bookingId}`;
+            
+            // تحويل التاريخ
+            const dateObj = new Date(bookingData.appointmentDate);
+            const formattedDate = dateObj.toLocaleDateString('ar-SA', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // تعبئة تفاصيل الحجز
+            const detailsHTML = `
+                <div class="detail-row">
+                    <span class="detail-label">الطبيب:</span>
+                    <span class="detail-value">${bookingData.doctor}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">التخصص:</span>
+                    <span class="detail-value">${bookingData.specialty}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">اسم المريض:</span>
+                    <span class="detail-value">${bookingData.patientName}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">رقم الهاتف:</span>
+                    <span class="detail-value">${bookingData.patientPhone}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">التاريخ:</span>
+                    <span class="detail-value">${formattedDate}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">الوقت:</span>
+                    <span class="detail-value">${bookingData.appointmentTime}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">طريقة التأكيد:</span>
+                    <span class="detail-value">${bookingData.confirmationMethod === 'whatsapp' ? 'الواتساب' : 'مكالمة هاتفية'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">سعر الكشف:</span>
+                    <span class="detail-value" style="color: #0ea5e9; font-weight: bold;">${bookingData.price}</span>
+                </div>
+                ${bookingData.notes ? `
+                <div class="detail-row">
+                    <span class="detail-label">ملاحظات:</span>
+                    <span class="detail-value">${bookingData.notes}</span>
+                </div>
+                ` : ''}
+            `;
+            
+            document.getElementById('bookingDetails').innerHTML = detailsHTML;
+            
+            // محاكاة إرسال التأكيد
+            setTimeout(() => {
+                console.log('📤 تم إرسال تأكيد الحجز بنجاح!');
+            }, 2000);
+        });
+        
+        // طباعة الصفحة
+        function printConfirmation() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

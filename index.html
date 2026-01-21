@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طبيبكم الباب - احجز موعدك الطبي في مدينة الباب</title>
+    <meta name="description" content="المنصة الطبية المحلية الأولى في الباب - احجز موعدك مع أفضل الأطباء">
+    <meta name="keywords" content="الباب, أطباء الباب, حجز موعد طبي, مدينة الباب">
+    <meta name="author" content="فريق طبيبكم الباب">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- ===== الهيدر ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- الشعار -->
+                <a href="index.html" class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>طبيبكم الباب</span>
+                </a>
+
+                <!-- القائمة الرئيسية -->
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="active">الرئيسية</a></li>
+                        <li><a href="#doctors">الأطباء</a></li>
+                        <li><a href="#hospitals">المشافي</a></li>
+                        <li><a href="#how">كيفية الحجز</a></li>
+                    </ul>
+                </nav>
+
+                <!-- زر القائمة للجوال -->
+                <button class="mobile-menu-btn" aria-label="فتح القائمة">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== قسم البطل ===== -->
+    <main class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <!-- شارة المدينة -->
+                <div class="city-badge">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span> مدينة الباب - حلب</span>
+                </div>
+
+                <!-- العنوان الرئيسي -->
+                <h1 class="hero-title">
+                    احجز موعدك مع <span class="highlight">أفضل الأطباء</span>
+                    <br>
+                    في <span class="city-name">مدينة الباب</span>
+                </h1>
+
+                <!-- الوصف -->
+                <p class="hero-subtitle">
+                    منصة طبية محلية تخدم أهالي الباب - ربط المرضى بأفضل العيادات والمشافي في المدينة
+                </p>
+
+                <!-- نموذج البحث المبسط -->
+                <div class="search-form">
+                    <div class="form-group">
+                        <label for="specialty">
+                            <i class="fas fa-stethoscope"></i>
+                            اختر التخصص الطبي
+                        </label>
+                        <select id="specialty" class="form-select">
+                            <option value="">اختر التخصص</option>
+                            <option value="أسنان">أسنان</option>
+                            <option value="عيون">عيون</option>
+                            <option value="جلدية">جلدية</option>
+                            <option value="أطفال">أطفال</option>
+                            <option value="باطنية">باطنية</option>
+                            <option value="عظام">عظام</option>
+                            <option value="نسائية">نسائية وتوليد</option>
+                            <option value="أنف وأذن">أنف وأذن وحنجرة</option>
+                            <option value="قلب">قلب وأوعية دموية</option>
+                            <option value="جراحة">جراحة عامة</option>
+                        </select>
+                    </div>
+
+                    <!-- زر البحث -->
+                    <div class="form-group">
+                        <button type="button" class="btn btn-search" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                            ابحث عن الطبيب
+                        </button>
+                    </div>
+
+                    <!-- التخصصات السريعة -->
+                    <div class="search-tips">
+                        <span>تخصصات شائعة في الباب:</span>
+                        <button type="button" class="tag" data-specialty="أسنان">أسنان</button>
+                        <button type="button" class="tag" data-specialty="عيون">عيون</button>
+                        <button type="button" class="tag" data-specialty="أطفال">أطفال</button>
+                        <button type="button" class="tag" data-specialty="باطنية">باطنية</button>
+                        <button type="button" class="tag" data-specialty="جلدية">جلدية</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== قسم الأطباء ===== -->
+    <section class="doctors-section" id="doctors">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-user-md"></i>
+                    أطباء مدينة الباب
+                </h2>
+                <p class="section-subtitle">اختر من بين أفضل الأطباء المعتمدين في المدينة</p>
+            </div>
+
+            <!-- قائمة الأطباء -->
+            <div class="doctors-list" id="doctorsList">
+                <!-- الطبيب 1 -->
+                <article class="doctor-card">
+                    <div class="availability-badge available">
+                        <i class="fas fa-check-circle"></i>
+                        متاح
+                    </div>
+                    <div class="doctor-img">
+                        <div class="doctor-img-placeholder">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">د. أحمد محمد</h3>
+                        <div class="doctor-rating">
+                            <span class="stars" aria-label="تقييم 4.7 من 5">
+                                ⭐⭐⭐⭐⭐
+                            </span>
+                            <span class="rating-text">4.7 (42 تقييم)</span>
+                        </div>
+                        <p class="doctor-specialty">أخصائي أسنان وتجميل</p>
+
+                        <div class="doctor-details">
+                            <div class="detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>وسط المدينة</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>سعر الكشف: <strong>250 ل.س</strong></span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>المداومة: ٩ صباحاً - ٦ مساءً</span>
+                            </div>
+                        </div>
+
+                        <div class="doctor-actions">
+                            <button class="btn btn-book" onclick="window.location.href='Booking.html?doctor=1'">
+                                <i class="fas fa-calendar-check"></i>
+                                حجز موعد
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- الطبيب 2 -->
+                <article class="doctor-card">
+                    <div class="availability-badge available">
+                        <i class="fas fa-check-circle"></i>
+                        متاح
+                    </div>
+                    <div class="doctor-img">
+                        <div class="doctor-img-placeholder">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">د. سارة خالد</h3>
+                        <div class="doctor-rating">
+                            <span class="stars" aria-label="تقييم 4.9 من 5">
+                                ⭐⭐⭐⭐⭐
+                            </span>
+                            <span class="rating-text">4.9 (58 تقييم)</span>
+                        </div>
+                        <p class="doctor-specialty">أخصائية عيون وأمراض القرنية</p>
+
+                        <div class="doctor-details">
+                            <div class="detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span> - شارع المستشفى</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>سعر الكشف: <strong>200 ل.س</strong></span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>المداومة: ١٠ صباحاً - ٤ عصراً</span>
+                            </div>
+                        </div>
+
+                        <div class="doctor-actions">
+                            <button class="btn btn-book" onclick="window.location.href='Booking.html?doctor=2'">
+                                <i class="fas fa-calendar-check"></i>
+                                حجز موعد
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- الطبيب 3 -->
+                <article class="doctor-card">
+                    <div class="availability-badge not-available">
+                        <i class="fas fa-clock"></i>
+                        مغلق اليوم
+                    </div>
+                    <div class="doctor-img">
+                        <div class="doctor-img-placeholder">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">د. عمر احمد</h3>
+                        <div class="doctor-rating">
+                            <span class="stars" aria-label="تقييم 4.5 من 5">
+                                ⭐⭐⭐⭐⭐
+                            </span>
+                            <span class="rating-text">4.5 (35 تقييم)</span>
+                        </div>
+                        <p class="doctor-specialty">أخصائي أطفال وحديثي الولادة</p>
+
+                        <div class="doctor-details">
+                            <div class="detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span> مجمع العيادات</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>سعر الكشف: <strong>150 ل.س</strong></span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>المداومة: ١١ صباحاً - ٧ مساءً</span>
+                            </div>
+                        </div>
+
+                        <div class="doctor-actions">
+                            <button class="btn btn-book disabled">
+                                <i class="fas fa-calendar-times"></i>
+                                غير متاح
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- الطبيب 4 -->
+                <article class="doctor-card">
+                    <div class="availability-badge available">
+                        <i class="fas fa-check-circle"></i>
+                        متاح
+                    </div>
+                    <div class="doctor-img">
+                        <div class="doctor-img-placeholder">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">د. محمد عبدالله</h3>
+                        <div class="doctor-rating">
+                            <span class="stars" aria-label="تقييم 4.8 من 5">
+                                ⭐⭐⭐⭐⭐
+                            </span>
+                            <span class="rating-text">4.8 (47 تقييم)</span>
+                        </div>
+                        <p class="doctor-specialty">أخصائي جلدية وتجميل</p>
+
+                        <div class="doctor-details">
+                            <div class="detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span> مركز الطبي</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>سعر الكشف: <strong>300 ل.س</strong></span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>المداومة: ٩ صباحاً - ٥ مساءً</span>
+                            </div>
+                        </div>
+
+                        <div class="doctor-actions">
+                            <button class="btn btn-book" onclick="window.location.href='Booking.html?doctor=4'">
+                                <i class="fas fa-calendar-check"></i>
+                                حجز موعد
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم المشافي والعيادات ===== -->
+    <section class="hospitals-section" id="hospitals">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-hospital"></i>
+                    المشافي والعيادات في الباب
+                </h2>
+                <p class="section-subtitle">تعرف على المراكز الطبية الرئيسية في المدينة</p>
+            </div>
+
+            <div class="hospitals-grid">
+                <!-- مشفى 1 -->
+                <div class="hospital-card">
+                    <div class="hospital-type">🏥 مشفى حكومي</div>
+                    <h3>مشفى الباب</h3>
+                    <div class="hospital-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        حي جبل عقيل
+                    </div>
+                    <div class="hospital-services">
+                        <span>طوارئ 24/7</span>
+                        <span>عمليات جراحية</span>
+                        <span>مختبر تحاليل</span>
+                        <span>أشعة متطورة</span>
+                    </div>
+                    <button class="btn btn-hospital" onclick="window.location.href='hospital-details.html?id=1'">
+                        <i class="fas fa-info-circle"></i>
+                        تفاصيل أكثر
+                    </button>
+                </div>
+
+                <!-- مشفى 2 -->
+                <div class="hospital-card">
+                    <div class="hospital-type">🏥 مشفى خاص</div>
+                    <h3>مشفى الماجد التخصصي</h3>
+                    <div class="hospital-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                         جنوب جامع الكبير
+                    </div>
+                    <div class="hospital-services">
+                        <span>جراحة متخصصة</span>
+                        <span>عناية مركزة</span>
+                        <span>أقسام نسائية</span>
+                        <span>أطفال</span>
+                    </div>
+                    <button class="btn btn-hospital" onclick="window.location.href='hospital-details.html?id=2'">
+                        <i class="fas fa-info-circle"></i>
+                        تفاصيل أكثر
+                    </button>
+                </div>
+
+                <!-- مركز طبي -->
+                <div class="hospital-card">
+                    <div class="hospital-type"> 🏥 مشفى خاص </div>
+                    <h3>مشفى الفتح</h3>
+                    <div class="hospital-location">
+                        <i class="fas fa-map-marker-alt"></i>
+شارع النصر
+                    </div>
+                    <div class="hospital-services">
+                        <span>عيادات متخصصة</span>
+                        <span>أشعة ورنين</span>
+                        <span>مختبرات</span>
+                        <span>صيدلية</span>
+                    </div>
+                    <button class="btn btn-hospital" onclick="window.location.href='hospital-details.html?id=3'">
+                        <i class="fas fa-info-circle"></i>
+                        تفاصيل أكثر
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم كيفية الحجز ===== -->
+    <section class="how-section" id="how">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-handshake"></i>
+كيفية الحجز في مدينة الباب
+                </h2>
+                <p class="section-subtitle">خطوات بسيطة لحجز موعدك الطبي</p>
+            </div>
+
+            <div class="steps">
+                <!-- الخطوة 1 -->
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>ابحث عن الطبيب</h3>
+                    <p>اختر التخصص المناسب لك في مدينة الباب</p>
+                </div>
+
+                <!-- الخطوة 2 -->
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>احجز موعد</h3>
+                    <p>اضغط على زر حجز موعد واختر الوقت المناسب</p>
+                </div>
+
+                <!-- الخطوة 3 -->
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>تأكيد الحجز</h3>
+                    <p>احصل على تأكيد الحجز عبر الواتساب</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== الفوتر ===== -->
+    <footer class="footer">
+        <div class="container">
+            <!-- أعلى الفوتر -->
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>طبيبكم الباب</span>
+                    </a>
+                    <p class="footer-description">
+                        المنصة الطبية المحلية  في مدينة الباب
+                        <br>
+                      
+                    <!-- معلومات الاتصال -->
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+963 --- --- --- </span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+963 --- --- ---</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="#doctors">الأطباء</a></li>
+                        <li><a href="#hospitals">المشافي</a></li>
+                        <li><a href="#how">كيفية الحجز</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- أسفل الفوتر -->
+            <div class="footer-bottom">
+                <div class="copyright">
+            
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+  
+</body>
+</html>

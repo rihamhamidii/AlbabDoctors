@@ -1,0 +1,412 @@
+/* ===== صفحة تفاصيل المشفى ===== */
+.hospital-details-page {
+    padding-top: 100px;
+    padding-bottom: 50px;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    min-height: 100vh;
+}
+
+/* رأس المشفى */
+.hospital-header {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
+    border: 2px solid #e0f2fe;
+    text-align: center;
+}
+
+.hospital-type-badge {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.hospital-name {
+    color: #0f172a;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hospital-location,
+.hospital-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #64748b;
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.hospital-location i,
+.hospital-phone i {
+    color: #0ea5e9;
+}
+
+/* المحتوى الرئيسي */
+.hospital-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* قسم المعلومات */
+.hospital-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.info-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.08);
+}
+
+.info-section h2 {
+    color: #0ea5e9;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0f2fe;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+}
+
+/* الخدمات */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.service-item {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 10px;
+    border-right: 3px solid #0ea5e9;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s;
+}
+
+.service-item:hover {
+    background: #e0f2fe;
+    transform: translateX(-5px);
+}
+
+.service-item i {
+    color: #10b981;
+}
+
+/* الأقسام */
+.departments-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.department-item {
+    background: #e0f2fe;
+    color: #0ea5e9;
+    padding: 0.75rem 1.25rem;
+    border-radius: 25px;
+    font-weight: 500;
+    border: 1px solid #bae6fd;
+    transition: all 0.3s;
+}
+
+.department-item:hover {
+    background: #0ea5e9;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* معلومات التواصل */
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.contact-item i {
+    color: #0ea5e9;
+    font-size: 1.5rem;
+    width: 40px;
+    text-align: center;
+    margin-top: 0.25rem;
+}
+
+.contact-item h4 {
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+}
+
+.contact-item p {
+    color: #64748b;
+}
+
+/* الشريط الجانبي */
+.hospital-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebar-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.08);
+}
+
+.sidebar-section h3 {
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0f2fe;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+}
+
+/* الخريطة */
+.map-placeholder {
+    background: #f0f9ff;
+    border: 2px dashed #bae6fd;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    color: #64748b;
+}
+
+.map-placeholder i {
+    font-size: 3rem;
+    color: #0ea5e9;
+    margin-bottom: 1rem;
+}
+
+.map-placeholder p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.btn-map {
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-map:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+/* قائمة الأطباء */
+.doctors-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.doctor-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s;
+}
+
+.doctor-item:hover {
+    background: #e0f2fe;
+    border-color: #0ea5e9;
+}
+
+.doctor-avatar-sm {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.doctor-info-sm h4 {
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+}
+
+.doctor-info-sm p {
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.stars {
+    color: #f59e0b;
+}
+
+/* قسم الطوارئ */
+.emergency-info {
+    background: #fee2e2;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid #ef4444;
+}
+
+.emergency-info p {
+    margin-bottom: 0.5rem;
+    color: #7f1d1d;
+}
+
+.emergency-info strong {
+    color: #dc2626;
+}
+
+/* أزرار التحكم */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+}
+
+.btn-call {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-direction {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: white;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-back {
+    background: transparent;
+    color: #0ea5e9;
+    border: 2px solid #0ea5e9;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-call:hover,
+.btn-direction:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.2);
+}
+
+.btn-back:hover {
+    background: #0ea5e9;
+    color: white;
+}
+
+/* التصميم المتجاوب */
+@media (max-width: 992px) {
+    .hospital-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .hospital-name {
+        font-size: 2rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .btn-call,
+    .btn-direction,
+    .btn-back {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hospital-details-page {
+        padding-top: 80px;
+        padding-bottom: 30px;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hospital-header {
+        padding: 1.5rem;
+    }
+    
+    .info-section {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hospital-name {
+        font-size: 1.75rem;
+    }
+    
+    .hospital-location,
+    .hospital-phone {
+        font-size: 1rem;
+    }
+    
+    .contact-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .contact-item i {
+        margin: 0 auto;
+    }
+}
